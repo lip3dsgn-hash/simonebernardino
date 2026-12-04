@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simone Bernardino — Semear · Empreendedorismo Sistêmico</title>
+<meta name="description" content="Simone Bernardino, Instituto Self & Business. Semear: treinamento de empreendedorismo sistêmico para empresários que querem crescer com direção.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ───────── PADRÕES ───────── */
+:root{
+  --noite:#14080b; --vinho:#230c12; --vinho-2:#34111b; --bordo:#7a2334; --bordo-claro:#a43a4d;
+  --ambar:#cf9455; --ambar-claro:#e9c08e; --ambar-fundo:#9a6529;
+  --creme:#f5eee3; --creme-2:#ebe1d1; --tinta:#1d0d11;
+  --fraco:rgba(245,238,227,.64); --linha:rgba(245,238,227,.14); --linha-e:rgba(29,13,17,.16);
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+  --sec:clamp(96px,12vw,176px); --nav:80px; --wrap:1240px; --gut:clamp(20px,5vw,64px);
+
+  --fs-label:12px; --fs-ui:13px; --fs-body:17px;
+  --fs-lead:clamp(18px,1.45vw,21px);
+  --fs-h3:clamp(26px,2.6vw,38px);
+  --fs-h2:clamp(34px,4.6vw,66px);
+  --fs-h1:clamp(40px,min(6vw,8.8vh),96px);
+
+  --display:"Playfair Display",Georgia,serif;
+  --marca:"Marcellus",Georgia,serif;
+  --texto:"Mulish",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--noite);color:var(--creme);font:400 var(--fs-body)/1.65 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ambar);color:var(--noite)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.label{font:400 var(--fs-label)/1.3 var(--marca);letter-spacing:.3em;text-transform:uppercase;color:var(--ambar)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:var(--fs-h2)} h3{font-size:var(--fs-h3);line-height:1.1}
+em{font-style:italic;color:var(--ambar-claro)}
+.lead{font-size:var(--fs-lead);font-weight:300;line-height:1.6;color:var(--fraco);max-width:48ch}
+.claro{background:var(--creme);color:var(--tinta)}
+.claro .label{color:var(--ambar-fundo)} .claro em{color:var(--bordo)} .claro .lead{color:rgba(29,13,17,.7)}
+
+/* abertura */
+.abre{position:fixed;inset:0;z-index:100;background:var(--noite);display:grid;place-items:center;transition:opacity .9s ease 1.5s,visibility 0s 2.5s}
+.abre div{text-align:center}
+.abre svg{width:64px;height:64px;margin:0 auto var(--s3);display:block}
+.abre svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:risca 1.3s var(--ease) .1s forwards}
+.abre b{display:block;font:400 clamp(20px,2.6vw,30px)/1 var(--marca);letter-spacing:.24em;text-transform:uppercase;opacity:0;animation:some .9s ease .5s forwards}
+.abre small{display:block;margin-top:14px;font:400 11px/1 var(--marca);letter-spacing:.42em;text-transform:uppercase;color:var(--ambar);opacity:0;animation:some .9s ease .8s forwards}
+@keyframes risca{to{stroke-dashoffset:0}} @keyframes some{to{opacity:1}}
+body.pronto .abre{opacity:0;visibility:hidden} body.sem-intro .abre{display:none}
+
+/* navegação */
+nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;display:flex;align-items:center;border-bottom:1px solid transparent;transition:background .4s,border-color .4s,backdrop-filter .4s}
+nav.rolou{background:rgba(20,8,11,.84);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-color:var(--linha)}
+nav .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.marca{display:flex;align-items:center;gap:14px}
+.marca svg{width:34px;height:34px;flex:none}
+.marca b{display:block;font:400 17px/1 var(--marca);letter-spacing:.2em;text-transform:uppercase}
+.marca small{display:block;margin-top:6px;font:400 9.5px/1 var(--marca);letter-spacing:.34em;text-transform:uppercase;color:var(--ambar)}
+nav ul{display:flex;gap:var(--s4);list-style:none;font:500 var(--fs-ui)/1 var(--texto);letter-spacing:.12em;text-transform:uppercase}
+nav ul a{position:relative;padding:8px 0;color:var(--fraco);transition:color .3s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ambar);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+nav ul a:hover{color:var(--creme)} nav ul a:hover::after{transform:none}
+.btn{display:inline-flex;align-items:center;gap:12px;font:600 var(--fs-ui)/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;padding:18px 28px;border-radius:999px;border:1px solid var(--ambar);color:var(--noite);background:var(--ambar);position:relative;overflow:hidden;transition:color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--creme);transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn:hover::before{transform:none} .btn span,.btn i{position:relative}
+.btn i{font-style:normal;transition:transform .4s var(--ease)} .btn:hover i{transform:translateX(5px)}
+.btn.vazio{background:transparent;color:var(--creme);border-color:rgba(245,238,227,.35)} .btn.vazio:hover{color:var(--noite)}
+.claro .btn{background:var(--bordo);border-color:var(--bordo);color:var(--creme)} .claro .btn::before{background:var(--tinta)}
+nav .btn{padding:13px 20px}
+@media(max-width:980px){nav ul{display:none}}
+@media(max-width:520px){.marca small{display:none}.marca b{font-size:14px}nav .btn{padding:12px 16px;letter-spacing:.1em}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 85% 20%,var(--vinho-2),var(--noite) 62%)}
+.hero .foto{position:absolute;inset:0 0 0 auto;width:min(58vw,940px);z-index:-1;transform:translate3d(0,calc(var(--h,0)*60px),0) scale(calc(1.05 - var(--h,0)*.04));transform-origin:70% 40%}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:60% 15%;opacity:0;transition:opacity 1.6s ease .2s;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%),linear-gradient(0deg,transparent 0,#000 28%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 40%),linear-gradient(0deg,transparent 0,#000 28%);mask-composite:intersect}
+body.pronto .hero .foto img{opacity:1}
+.hero .in{width:100%;padding:calc(var(--nav) + var(--s4)) 0 clamp(48px,9vh,96px)}
+.hero h1{font-size:var(--fs-h1);margin:var(--s3) 0 var(--s4);max-width:13ch}
+.sobe{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.sobe>span{display:block;transform:translateY(112%);transition:transform 1.2s var(--ease)}
+body.pronto .sobe>span{transform:none}
+.sobe:nth-child(2)>span{transition-delay:.09s}.sobe:nth-child(3)>span{transition-delay:.18s}.sobe:nth-child(4)>span{transition-delay:.27s}
+.hero .sub{font-size:var(--fs-lead);font-weight:300;color:var(--fraco);max-width:44ch;margin-bottom:var(--s4)}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.surge{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s var(--ease)}
+body.pronto .hero .surge{opacity:1;transform:none;transition-delay:.7s}
+.hero .prox{margin-top:var(--s5);display:inline-flex;align-items:center;gap:var(--s2);padding-top:var(--s3);border-top:1px solid var(--linha);font-size:14px;color:var(--fraco)}
+.hero .prox b{font:400 var(--fs-label)/1 var(--marca);letter-spacing:.26em;text-transform:uppercase;color:var(--ambar)}
+.hero .prox u{text-decoration:none;color:var(--creme)}
+.ponto{width:8px;height:8px;border-radius:50%;background:var(--ambar);box-shadow:0 0 0 0 rgba(207,148,85,.6);animation:pulsa 2.4s ease-out infinite;flex:none}
+@keyframes pulsa{to{box-shadow:0 0 0 14px rgba(207,148,85,0)}}
+@media(max-width:860px){
+  .hero{display:block;min-height:0}
+  .hero .foto{position:relative;inset:auto;width:100%;height:62svh;transform:none}
+  .hero .foto img{object-position:62% 12%;-webkit-mask-image:linear-gradient(0deg,transparent 2%,#000 46%);mask-image:linear-gradient(0deg,transparent 2%,#000 46%)}
+  .hero .in{padding:0 0 var(--s6);margin-top:-72px;position:relative}
+  .hero .prox{flex-wrap:wrap}
+}
+
+/* citação */
+.cita{padding:var(--sec) 0;text-align:center}
+.cita p{font:400 clamp(30px,4.6vw,68px)/1.12 var(--display);max-width:19ch;margin:var(--s5) auto 0;letter-spacing:-.012em}
+.cita p span{color:rgba(245,238,227,.15);transition:color .5s} .cita p span.on{color:var(--creme)} .cita p span.on.d{color:var(--ambar-claro);font-style:italic}
+.cita cite{display:block;margin-top:var(--s5);font:400 var(--fs-label)/1 var(--marca);letter-spacing:.3em;text-transform:uppercase;color:var(--fraco);font-style:normal}
+
+/* sinais */
+.sinais{padding:var(--sec) 0}
+.sinais .cab{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s6);align-items:end;margin-bottom:var(--s7)}
+.sinais .cab h2{max-width:15ch}
+.sinais .gr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha-e)}
+.sinais article{padding:var(--s5) var(--s4) var(--s5) 0;border-bottom:1px solid var(--linha-e);border-right:1px solid var(--linha-e);padding-left:var(--s4);transition:background .5s}
+.sinais article:nth-child(3n+1){padding-left:0}.sinais article:nth-child(3n){border-right:0}
+.sinais article:hover{background:rgba(122,35,52,.05)}
+.sinais article i{font:italic 400 22px/1 var(--display);color:var(--bordo)}
+.sinais article h3{font-size:clamp(22px,2vw,28px);margin:var(--s3) 0 var(--s2)}
+.sinais article p{font-size:16px;color:rgba(29,13,17,.7)}
+.sinais .vira{margin-top:var(--s7);display:flex;justify-content:space-between;align-items:center;gap:var(--s5);flex-wrap:wrap}
+.sinais .vira p{font:400 clamp(26px,3vw,42px)/1.15 var(--display);max-width:24ch}
+@media(max-width:900px){.sinais .cab{grid-template-columns:1fr;gap:var(--s4)}.sinais .gr{grid-template-columns:1fr}.sinais article,.sinais article:nth-child(n){padding:var(--s4) 0;border-right:0}}
+
+/* método (cena fixa) */
+.metodo{height:360vh;position:relative;background:var(--vinho)}
+.metodo .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.metodo .gr{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s7);align-items:center;width:100%}
+.metodo .planta{position:relative;height:min(70svh,620px)}
+.metodo .planta svg{width:100%;height:100%;overflow:visible}
+.metodo .planta path,.metodo .planta line{fill:none;stroke:var(--ambar);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
+.metodo .planta .solo{stroke:rgba(245,238,227,.25);stroke-dasharray:none}
+.metodo .planta circle{fill:var(--ambar-claro);opacity:var(--d,0)}
+.metodo .passos{position:relative;min-height:340px}
+.metodo .passo{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .45s ease,transform .8s var(--ease),visibility 0s .45s;pointer-events:none}
+.metodo .passo.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .7s ease .3s,transform .8s var(--ease) .3s,visibility 0s .3s}
+.metodo .passo i{font:italic 400 clamp(64px,8vw,120px)/.9 var(--display);color:var(--ambar);display:block}
+.metodo .passo h3{font-size:clamp(34px,4.2vw,60px);margin:var(--s3) 0 var(--s3)}
+.metodo .topo{position:absolute;top:calc(var(--nav) + var(--s4));left:0;right:0}
+.metodo .topo .wrap{display:flex;justify-content:space-between;align-items:center}
+.metodo .conta{font:400 var(--fs-label)/1 var(--marca);letter-spacing:.3em;color:var(--fraco)}
+.metodo .barra{position:absolute;left:var(--gut);right:var(--gut);bottom:var(--s5);height:1px;background:var(--linha)}
+.metodo .barra i{position:absolute;inset:0;background:var(--ambar);transform:scaleX(var(--p,0));transform-origin:left}
+@media(max-width:860px){.metodo .gr{grid-template-columns:1fr;gap:var(--s2)}.metodo .planta{height:24svh}.metodo .passos{min-height:300px}.metodo .passo i{font-size:52px}.metodo .passo h3{font-size:30px;margin:var(--s2) 0}.metodo .passo .lead{font-size:16px}}
+
+/* palco (foto) */
+.palco{position:relative;height:150vh}
+.palco .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.palco figure{position:absolute;inset:0;clip-path:inset(calc((1 - var(--p,0))*14%) calc((1 - var(--p,0))*12%) round calc((1 - var(--p,0))*4px))}
+.palco img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;transform:scale(calc(1.16 - var(--p,0)*.16))}
+.palco figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,8,11,.9),rgba(20,8,11,.05) 58%,rgba(20,8,11,.35))}
+.palco .cap{position:absolute;left:0;right:0;bottom:var(--s7);opacity:calc(var(--p,0)*2 - .9)}
+.palco .cap h2{max-width:13ch;margin-top:var(--s3)}
+
+/* pilares */
+.pilares{padding:var(--sec) 0}
+.pilares .cab{max-width:760px;margin-bottom:var(--s7)}
+.pilares .cab .lead{margin-top:var(--s4)}
+.pilares .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.pilares article{background:var(--noite);padding:var(--s5) var(--s4);min-height:340px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:background .6s}
+.pilares article::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ambar);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.pilares article:hover{background:var(--vinho)} .pilares article:hover::before{transform:none}
+.pilares article i{font:italic 400 20px/1 var(--display);color:var(--ambar)}
+.pilares article h3{font-size:clamp(24px,2.1vw,30px);margin:auto 0 var(--s2);padding-top:var(--s6)}
+.pilares article p{font-size:15.5px;color:var(--fraco)}
+@media(max-width:980px){.pilares .gr{grid-template-columns:1fr 1fr}.pilares article{min-height:280px}}
+@media(max-width:560px){.pilares .gr{grid-template-columns:1fr}.pilares article{min-height:0}.pilares article h3{padding-top:var(--s4)}}
+
+/* caminhos */
+.caminhos{padding:var(--sec) 0}
+.caminhos .cab{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:end;margin-bottom:var(--s7)}
+.caminhos .cab .lead{justify-self:end}
+.caminhos a.it{display:grid;grid-template-columns:70px 1fr 1.15fr 48px;gap:var(--s4);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--linha-e);position:relative;transition:padding .5s var(--ease)}
+.caminhos a.it:last-of-type{border-bottom:1px solid var(--linha-e)}
+.caminhos a.it::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--bordo);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.caminhos a.it:hover{padding-left:var(--s3)} .caminhos a.it:hover::before{transform:none}
+.caminhos .n{font:italic 400 20px/1 var(--display);color:var(--bordo)}
+.caminhos .it h3{font-size:clamp(28px,3.4vw,50px)} .caminhos .it h3 small{display:block;margin-top:10px;font:400 var(--fs-label)/1.3 var(--marca);letter-spacing:.24em;text-transform:uppercase;color:var(--ambar-fundo)}
+.caminhos .it p{color:rgba(29,13,17,.7);max-width:44ch;font-size:16px}
+.caminhos .it b{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha-e);display:grid;place-items:center;font-weight:400;transition:background .4s,color .4s,transform .5s var(--ease),border-color .4s}
+.caminhos a.it:hover b{background:var(--bordo);color:var(--creme);border-color:var(--bordo);transform:rotate(-45deg)}
+@media(max-width:860px){.caminhos .cab{grid-template-columns:1fr}.caminhos .cab .lead{justify-self:start}.caminhos a.it{grid-template-columns:1fr 48px;gap:var(--s2)}.caminhos .n{grid-column:1/-1}.caminhos .it p{grid-column:1/-1;grid-row:3}}
+
+/* agenda */
+.agenda{padding:var(--sec) 0;background:var(--vinho);position:relative;overflow:hidden}
+.agenda::before{content:"Dezembro";position:absolute;right:-.06em;top:.1em;font:italic 400 clamp(120px,22vw,340px)/.8 var(--display);color:rgba(245,238,227,.04);pointer-events:none;white-space:nowrap}
+.agenda .cab{display:flex;justify-content:space-between;align-items:end;gap:var(--s5);flex-wrap:wrap;margin-bottom:var(--s6);position:relative}
+.agenda ol{list-style:none;position:relative}
+.agenda li{display:grid;grid-template-columns:200px 1fr auto;gap:var(--s4);align-items:center;padding:var(--s4) 0;border-top:1px solid var(--linha);transition:background .4s,padding .5s var(--ease)}
+.agenda li:last-child{border-bottom:1px solid var(--linha)}
+.agenda li:hover{background:rgba(245,238,227,.03);padding-left:var(--s2);padding-right:var(--s2)}
+.agenda time{font:400 clamp(34px,4vw,56px)/1 var(--display);color:var(--ambar-claro);font-variant-numeric:lining-nums}
+.agenda time small{font:italic 400 .42em/1 var(--display);color:var(--fraco);margin-left:6px}
+.agenda li h3{font-size:clamp(22px,2.2vw,30px)} .agenda li p{font-size:15px;color:var(--fraco);margin-top:6px}
+.agenda li span{font:400 var(--fs-label)/1.3 var(--marca);letter-spacing:.24em;text-transform:uppercase;color:var(--ambar);text-align:right}
+.agenda .pe{margin-top:var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;position:relative}
+.agenda .pe p{font-size:14px;color:var(--fraco)}
+@media(max-width:760px){.agenda li{grid-template-columns:1fr;gap:var(--s1)}.agenda li span{text-align:left}}
+
+/* para quem */
+.quem{padding:var(--sec) 0}
+.quem h2{max-width:17ch;margin-top:var(--s3)}
+.quem .gr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s7)}
+.quem .col{padding:var(--s5);border:1px solid var(--linha-e)}
+.quem .col.sim{background:var(--vinho);color:var(--creme);border-color:var(--vinho)}
+.quem .col h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:var(--s4)}
+.quem ul{list-style:none}
+.quem li{display:grid;grid-template-columns:28px 1fr;gap:var(--s2);padding:var(--s2) 0;border-top:1px solid var(--linha-e);font-size:16px}
+.quem .sim li{border-color:var(--linha);color:rgba(245,238,227,.86)} .quem .nao li{color:rgba(29,13,17,.7)}
+.quem li::before{content:"";width:9px;height:9px;border-radius:50%;margin-top:9px;background:var(--ambar)}
+.quem .nao li::before{background:transparent;border:1px solid rgba(29,13,17,.4)}
+@media(max-width:820px){.quem .gr{grid-template-columns:1fr}.quem .col{padding:var(--s4)}}
+
+/* sobre */
+.sobre{padding:var(--sec) 0}
+.sobre .gr{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s7);align-items:center}
+.sobre figure{position:relative;aspect-ratio:4/5;overflow:hidden}
+.sobre figure img{width:100%;height:118%;object-fit:cover;object-position:62% 10%;transform:translateY(calc(var(--par,0)*-12%))}
+.sobre figure::after{content:"";position:absolute;inset:14px;border:1px solid rgba(233,192,142,.4);pointer-events:none}
+.sobre h2{margin:var(--s3) 0 var(--s4)}
+.sobre p{color:var(--fraco);margin-bottom:var(--s3);max-width:54ch} .sobre p strong{color:var(--creme);font-weight:500}
+.sobre dl{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4);margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--linha)}
+.sobre dt{font:400 var(--fs-label)/1.3 var(--marca);letter-spacing:.24em;text-transform:uppercase;color:var(--ambar)}
+.sobre dd{margin-top:8px;font:400 clamp(19px,1.6vw,23px)/1.25 var(--display)}
+@media(max-width:860px){.sobre .gr{grid-template-columns:1fr;gap:var(--s5)}.sobre dl{grid-template-columns:1fr}}
+
+/* dúvidas */
+.faq{padding:var(--sec) 0}
+.faq .gr{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s7);align-items:start}
+.faq h2{position:sticky;top:calc(var(--nav) + var(--s5));margin-top:var(--s3)}
+.faq details{border-top:1px solid var(--linha-e)} .faq details:last-child{border-bottom:1px solid var(--linha-e)}
+.faq summary{list-style:none;cursor:pointer;padding:var(--s4) 0;display:flex;justify-content:space-between;gap:var(--s3);align-items:center;font:400 clamp(21px,2vw,27px)/1.2 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--bordo),var(--bordo)) center/100% 1px no-repeat,linear-gradient(var(--bordo),var(--bordo)) center/1px 100% no-repeat;transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 var(--s4);max-width:58ch;color:rgba(29,13,17,.72)}
+@media(max-width:860px){.faq .gr{grid-template-columns:1fr;gap:var(--s4)}.faq h2{position:static}}
+
+/* fim */
+.fim{position:relative;padding:var(--sec) 0 var(--s5);text-align:center;overflow:hidden;background:radial-gradient(90% 70% at 50% 0%,var(--vinho-2),var(--noite) 70%)}
+.fim svg.semente{width:54px;height:54px;margin:0 auto var(--s4);display:block}
+.fim h2{font-size:clamp(38px,6vw,92px);max-width:15ch;margin:0 auto}
+.fim .lead{margin:var(--s4) auto var(--s5)}
+.fim .lin{margin-top:var(--s4);font-size:14px;color:var(--fraco)}
+.fim footer{margin-top:var(--s8);padding:var(--s3) 72px var(--s2) 0;border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:13px;color:var(--fraco);text-align:left}
+.fim footer a:hover{color:var(--ambar-claro)}
+
+/* whatsapp fixo */
+.zap{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--ambar);color:var(--noite);display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:translateY(120px);transition:transform .7s var(--ease),background .3s}
+.zap.on{transform:none} .zap:hover{background:var(--creme)} .zap svg{width:26px;height:26px}
+
+.ver{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.1s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.ver.on{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .abre{display:none}.sobe>span,.surge,.ver{transform:none!important;opacity:1!important}.hero .foto img{opacity:1}
+  .cita p span{color:var(--creme)}
+  .metodo,.palco{height:auto}.metodo .pin,.palco .pin{position:relative;height:auto;min-height:80svh;padding:var(--s8) 0}
+  .metodo .passos{min-height:0}.metodo .passo{position:relative;opacity:1;transform:none;margin-bottom:var(--s5)}.metodo .planta{display:none}.metodo .gr{grid-template-columns:1fr}
+  .palco figure{clip-path:none}.palco .cap{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="abre" aria-hidden="true"><div>
+  <svg viewBox="0 0 64 64" fill="none" stroke="#cf9455" stroke-width="1.4" stroke-linecap="round"><path pathLength="1" d="M32 60V30"/><path pathLength="1" d="M32 34C32 20 22 12 10 12c0 14 8 22 22 22Z"/><path pathLength="1" d="M32 28C32 16 40 6 54 6c0 14-8 22-22 22Z"/></svg>
+  <b>Simone Bernardino</b><small>Instituto Self &amp; Business</small>
+</div></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="marca" href="#topo" aria-label="Simone Bernardino — início">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#cf9455" stroke-width="1.6" stroke-linecap="round"><path d="M32 60V30"/><path d="M32 34C32 20 22 12 10 12c0 14 8 22 22 22Z"/><path d="M32 28C32 16 40 6 54 6c0 14-8 22-22 22Z"/></svg>
+    <span><b>Simone Bernardino</b><small>Instituto Self &amp; Business</small></span>
+  </a>
+  <ul>
+    <li><a href="#metodo">O método</a></li>
+    <li><a href="#caminhos">Programas</a></li>
+    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#sobre">Simone</a></li>
+  </ul>
+  <a class="btn" href="https://wa.me/5565996421617?text=Ol%C3%A1%2C%20Simone!%20Quero%20saber%20mais%20sobre%20o%20Semear." target="_blank" rel="noopener"><span>Falar com a Simone</span><i>→</i></a>
+</div></nav>
+
+<header class="hero" id="topo">
+  <div class="foto"><img src="img/retrato.jpg" alt="Simone Bernardino de blazer bordô, sorrindo para a câmera" fetchpriority="high"></div>
+  <div class="in"><div class="wrap">
+    <span class="label surge">Semear · Empreendedorismo sistêmico</span>
+    <h1><span class="sobe"><span>Você plantou </span></span><span class="sobe"><span>a empresa. </span></span><span class="sobe"><span>Agora é hora de </span></span><span class="sobe"><span><em>colher com direção.</em></span></span></h1>
+    <p class="sub surge">Para o empresário que trabalha muito e sente que tudo ainda passa por ele. O Semear organiza gestão, equipe e financeiro para a empresa crescer sem viver apagando incêndio.</p>
+    <div class="acoes surge">
+      <a class="btn" href="https://wa.me/5565996421617?text=Ol%C3%A1%2C%20Simone!%20Quero%20conhecer%20o%20Semear." target="_blank" rel="noopener"><span>Quero conhecer o Semear</span><i>→</i></a>
+      <a class="btn vazio" href="#metodo"><span>Ver o método</span></a>
+    </div>
+    <a class="prox surge" href="#agenda"><i class="ponto"></i><b>Próxima parada</b><span><u>Semear Tour São Paulo</u> · 12/12 · Hotel Meliá Ibirapuera</span></a>
+  </div></div>
+</header>
+
+<section class="cita"><div class="wrap">
+  <span class="label">O princípio</span>
+  <p id="cita">Um plano sem ação é apenas um desejo. Estratégia é transformar intenção em <u>movimento diário.</u></p>
+  <cite>Simone Bernardino</cite>
+</div></section>
+
+<section class="sinais claro"><div class="wrap">
+  <div class="cab">
+    <div><span class="label ver">O ponto de partida</span><h2 class="ver" style="--i:1;margin-top:var(--s3)">Se tudo depende de você, a empresa não cresce. <em>Ela só te cansa.</em></h2></div>
+    <p class="lead ver" style="--i:2">Quase nunca falta esforço ao empresário. Falta estrutura. Veja se algum destes sinais faz parte da sua semana.</p>
+  </div>
+  <div class="gr">
+    <article class="ver"><i>i.</i><h3>Você centraliza tudo</h3><p>Decisão, problema e cliente passam por você. Se você para, a empresa para junto.</p></article>
+    <article class="ver" style="--i:1"><i>ii.</i><h3>O financeiro é uma névoa</h3><p>A empresa vende, mas você não sabe ao certo qual é o lucro real nem quanto pode investir.</p></article>
+    <article class="ver" style="--i:2"><i>iii.</i><h3>A equipe espera por você</h3><p>Cada um faz de um jeito, sem processo e sem meta clara. Cobrar virou parte do seu dia.</p></article>
+    <article class="ver"><i>iv.</i><h3>O urgente engole o importante</h3><p>O dia termina e não sobrou uma hora para pensar no futuro do negócio.</p></article>
+    <article class="ver" style="--i:1"><i>v.</i><h3>As vendas oscilam</h3><p>Um mês bom, outro fraco. Sem previsibilidade, planejar e contratar vira aposta.</p></article>
+    <article class="ver" style="--i:2"><i>vi.</i><h3>Crescer dá medo</h3><p>Mais cliente parece significar mais problema, mais cobrança e menos vida fora da empresa.</p></article>
+  </div>
+  <div class="vira ver">
+    <p>O problema não é o quanto você trabalha. É a empresa não ter sido <em>estruturada para crescer sem depender só de você.</em></p>
+    <a class="btn" href="https://wa.me/5565996421617?text=Ol%C3%A1%2C%20Simone!%20Me%20identifiquei%20com%20esses%20sinais%20e%20quero%20conhecer%20o%20Semear." target="_blank" rel="noopener"><span>Quero mudar isso</span><i>→</i></a>
+  </div>
+</div></section>
+
+<section class="metodo" id="metodo" data-cena>
+  <div class="pin">
+    <div class="topo"><div class="wrap"><span class="label">O método Semear</span><span class="conta"><span id="cap">01</span> / 03</span></div></div>
+    <div class="wrap"><div class="gr">
+      <div class="planta" aria-hidden="true">
+        <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet">
+          <line class="solo" x1="20" y1="400" x2="380" y2="400"/>
+          <g id="raiz"><path pathLength="1" d="M200 400C200 430 190 450 170 470"/><path pathLength="1" d="M200 400C200 436 212 456 236 478"/><path pathLength="1" d="M200 400V500"/><path pathLength="1" d="M196 440C180 444 160 444 140 436"/><path pathLength="1" d="M204 452C224 452 246 446 264 434"/></g>
+          <g id="caule"><path pathLength="1" d="M200 400C200 330 196 280 200 200"/><path pathLength="1" d="M200 320C200 286 172 262 132 262c0 36 28 58 68 58Z"/><path pathLength="1" d="M200 280C200 246 228 222 268 222c0 36-28 58-68 58Z"/></g>
+          <g id="copa"><path pathLength="1" d="M200 200C200 140 202 100 200 40"/><path pathLength="1" d="M200 170C200 130 164 100 116 100c0 44 36 70 84 70Z"/><path pathLength="1" d="M200 130C200 90 236 60 284 60c0 44-36 70-84 70Z"/><path pathLength="1" d="M200 90C200 62 180 40 150 34c-2 30 18 52 50 56Z"/><circle cx="200" cy="36" r="5"/><circle cx="284" cy="60" r="4"/><circle cx="116" cy="100" r="4"/></g>
+        </svg>
+      </div>
+      <div class="passos" id="passos">
+        <div class="passo"><i>01</i><h3>Preparar o solo</h3><p class="lead">Antes de acelerar, olhar. Um diagnóstico honesto dos números, dos processos e dos gargalos que travam a empresa hoje.</p></div>
+        <div class="passo"><i>02</i><h3>Semear com estratégia</h3><p class="lead">Um plano prático para gestão, pessoas e vendas, com prioridades na ordem certa. Menos frentes abertas, mais direção.</p></div>
+        <div class="passo"><i>03</i><h3>Colher com consistência</h3><p class="lead">Rotina, acompanhamento e ajustes. O resultado deixa de ser um bom mês e passa a ser o jeito de a empresa funcionar.</p></div>
+      </div>
+    </div></div>
+    <div class="barra"><i></i></div>
+  </div>
+</section>
+
+<section class="palco" data-cena>
+  <div class="pin">
+    <figure><img src="img/palco.jpg" alt="Simone Bernardino conduzindo um treinamento para empresários" loading="lazy"></figure>
+    <div class="cap"><div class="wrap"><span class="label">Semear Tour</span><h2>Destravando negócios <em>e vidas.</em></h2></div></div>
+  </div>
+</section>
+
+<section class="pilares"><div class="wrap">
+  <div class="cab"><span class="label ver">O que o Semear organiza</span><h2 class="ver" style="--i:1;margin-top:var(--s3)">Quatro frentes. <em>Uma só direção.</em></h2><p class="lead ver" style="--i:2">A visão sistêmica olha a empresa inteira: o que acontece numa área sempre aparece na outra. Por isso o trabalho começa pela base.</p></div>
+  <div class="gr">
+    <article class="ver"><i>i.</i><h3>Clareza e direção</h3><p>Saber onde a empresa está, aonde quer chegar e o que realmente é prioridade agora.</p></article>
+    <article class="ver" style="--i:1"><i>ii.</i><h3>Gestão e processos</h3><p>Rotinas e responsabilidades definidas para o negócio funcionar bem mesmo quando você não está em tudo.</p></article>
+    <article class="ver" style="--i:2"><i>iii.</i><h3>Pessoas e liderança</h3><p>Liderar, delegar e acompanhar a equipe com clareza, para parar de carregar a empresa sozinho.</p></article>
+    <article class="ver" style="--i:3"><i>iv.</i><h3>Financeiro e crescimento</h3><p>Olhar os números com segurança e decidir o próximo passo com base, não no achismo.</p></article>
+  </div>
+</div></section>
+
+<section class="caminhos claro" id="caminhos"><div class="wrap">
+  <div class="cab">
+    <div class="ver"><span class="label">Programas</span><h2 style="margin-top:var(--s3)">Formas de caminhar <em>com a Simone.</em></h2></div>
+    <p class="lead ver" style="--i:1">Do encontro de um dia ao acompanhamento individual. A conversa inicial indica qual faz sentido para o momento da sua empresa.</p>
+  </div>
+  <a class="it ver" href="#agenda"><span class="n">i.</span><h3>Semear Tour<small>Imersão presencial</small></h3><p>Um dia inteiro de empreendedorismo sistêmico, de cidade em cidade. Diagnóstico, estratégia e plano de ação para levar de volta à empresa.</p><b>→</b></a>
+  <a class="it ver" href="#agenda"><span class="n">ii.</span><h3>Líderes Sistêmicos<small>Aula on-line</small></h3><p>Encontros ao vivo pelo Zoom para quem conduz pessoas e quer liderar com mais consciência e menos desgaste.</p><b>→</b></a>
+  <a class="it ver" href="#agenda"><span class="n">iii.</span><h3>Mentoria<small>Acompanhamento contínuo</small></h3><p>Reuniões periódicas com a Simone para manter o plano em movimento e ajustar a rota conforme a empresa avança.</p><b>→</b></a>
+  <a class="it ver" href="#agenda"><span class="n">iv.</span><h3>Workshops<small>Temas pontuais</small></h3><p>Encontros curtos e diretos sobre um assunto de cada vez, como “O Imposto Invisível”.</p><b>→</b></a>
+  <a class="it ver" href="#agenda"><span class="n">v.</span><h3>Atendimento individual<small>Cuiabá e on-line</small></h3><p>Sessões a sós com a Simone, presenciais em Cuiabá ou a distância, para tratar do que é só seu.</p><b>→</b></a>
+</div></section>
+
+<section class="agenda" id="agenda"><div class="wrap">
+  <div class="cab"><div><span class="label ver">Agenda</span><h2 class="ver" style="--i:1;margin-top:var(--s3)">Dezembro com <em>a Simone.</em></h2></div><p class="lead ver" style="--i:2">As vagas são confirmadas pelo WhatsApp, direto com a equipe.</p></div>
+  <ol>
+    <li class="ver"><time datetime="2026-12-12">12<small>dez</small></time><div><h3>Semear Tour São Paulo</h3><p>9h às 21h · Hotel Meliá Ibirapuera</p></div><span>Presencial</span></li>
+    <li class="ver"><time datetime="2026-12-15">15<small>dez</small></time><div><h3>Líderes Sistêmicos</h3><p>Aula ao vivo pelo Zoom</p></div><span>On-line</span></li>
+    <li class="ver"><time datetime="2026-12-16">16<small>dez</small></time><div><h3>Reunião de Mentoria</h3><p>Encontro do grupo de mentorados</p></div><span>Mentoria</span></li>
+    <li class="ver"><time datetime="2026-12-16">16<small>dez</small></time><div><h3>Workshop O Imposto Invisível</h3><p>18h30 às 21h30 · Villa Grecco, Cuiabá</p></div><span>Presencial</span></li>
+    <li class="ver"><time datetime="2026-12-17">17–20<small>dez</small></time><div><h3>Atendimentos individuais</h3><p>Presenciais em Cuiabá e on-line</p></div><span>Individual</span></li>
+  </ol>
+  <div class="pe ver"><p>WhatsApp (65) 99642-1617</p><a class="btn" href="https://wa.me/5565996421617?text=Ol%C3%A1!%20Quero%20garantir%20minha%20vaga%20na%20agenda%20de%20dezembro%20da%20Simone." target="_blank" rel="noopener"><span>Garantir minha vaga</span><i>→</i></a></div>
+</div></section>
+
+<section class="quem claro"><div class="wrap">
+  <span class="label ver">Para quem é</span>
+  <h2 class="ver" style="--i:1">O Semear não é para todo mundo. <em>E isso é de propósito.</em></h2>
+  <div class="gr">
+    <div class="col sim ver"><h3>É para você se</h3><ul>
+      <li>Já tem uma empresa funcionando e quer organizá-la para crescer.</li>
+      <li>Sente que tudo depende de você e quer sair do operacional.</li>
+      <li>Quer clareza sobre os números e segurança nas decisões.</li>
+      <li>Tem equipe, ou vai formar uma, e precisa liderar melhor.</li>
+      <li>Está disposto a aplicar, ajustar e fazer a sua parte.</li>
+    </ul></div>
+    <div class="col nao ver" style="--i:1"><h3>Não é para você se</h3><ul>
+      <li>Procura uma fórmula pronta ou resultado sem esforço.</li>
+      <li>Ainda não tem empresa e busca só uma ideia de negócio.</li>
+      <li>Não quer olhar para números, processos e gestão.</li>
+      <li>Quer delegar tudo sem mudar a própria forma de liderar.</li>
+      <li>Não tem tempo nem disposição para aplicar o que aprender.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sobre" id="sobre"><div class="wrap"><div class="gr">
+  <figure class="ver" id="fotoSobre"><img src="img/retrato.jpg" alt="Simone Bernardino" loading="lazy"></figure>
+  <div>
+    <span class="label ver">Quem conduz</span>
+    <h2 class="ver" style="--i:1">Simone <em>Bernardino</em></h2>
+    <p class="ver" style="--i:2">À frente do <strong>Instituto Self &amp; Business</strong>, Simone trabalha com empresários que querem sair do improviso e construir empresas mais organizadas, saudáveis e lucrativas.</p>
+    <p class="ver" style="--i:2">No Semear ela reúne gestão, liderança e visão sistêmica num caminho direto: primeiro organizar a base, depois crescer com consistência, sem depender de sorte nem do esforço sem fim do dono.</p>
+    <p class="ver" style="--i:3"><strong>Menos correria, mais direção. Menos incêndio, mais construção.</strong></p>
+    <dl class="ver" style="--i:3">
+      <div><dt>Instituto</dt><dd>Self &amp; Business, em Cuiabá</dd></div>
+      <div><dt>Na estrada</dt><dd>Semear Tour, de cidade em cidade</dd></div>
+      <div><dt>Em 2026</dt><dd>Painelista do Global Women Day, edição Cuiabá</dd></div>
+      <div><dt>No Instagram</dt><dd><a href="https://www.instagram.com/simonebernardinooficial/" target="_blank" rel="noopener">@simonebernardinooficial</a></dd></div>
+    </dl>
+  </div>
+</div></div></section>
+
+<section class="faq claro"><div class="wrap"><div class="gr">
+  <div><span class="label">Antes de conversar</span><h2>Dúvidas de quem está <em>chegando.</em></h2></div>
+  <div>
+    <details open><summary>O Semear é para quem está começando do zero?</summary><p>Não. Ele foi pensado para quem já tem uma empresa em funcionamento e quer organizar a gestão para crescer. Se você ainda vai abrir o negócio, chame no WhatsApp: a Simone indica o melhor caminho para o seu momento.</p></details>
+    <details><summary>É on-line ou presencial?</summary><p>Há os dois formatos. O Semear Tour é presencial, as aulas de Líderes Sistêmicos acontecem pelo Zoom e os atendimentos individuais podem ser em Cuiabá ou a distância. As datas ficam na agenda desta página.</p></details>
+    <details><summary>Preciso ter equipe para participar?</summary><p>Não. Empresários com equipe grande, pequena ou ainda em formação aproveitam o treinamento. O foco é organizar gestão, processos e liderança na sua realidade.</p></details>
+    <details><summary>Vou passar o dia ouvindo teoria?</summary><p>A proposta é prática. Além do conteúdo, você trabalha com diagnóstico, ferramentas e um plano de ação para aplicar na sua empresa.</p></details>
+    <details><summary>Qual é o investimento?</summary><p>Varia conforme o programa e a turma. O valor atualizado e as formas de pagamento são passados no WhatsApp, sem compromisso.</p></details>
+    <details><summary>Como garanto a minha vaga?</summary><p>Chame no WhatsApp pelo botão desta página, conte um pouco sobre a sua empresa e receba os próximos passos.</p></details>
+  </div>
+</div></div></section>
+
+<section class="fim" id="conversa"><div class="wrap">
+  <svg class="semente" viewBox="0 0 64 64" fill="none" stroke="#cf9455" stroke-width="1.4" stroke-linecap="round"><path d="M32 60V30"/><path d="M32 34C32 20 22 12 10 12c0 14 8 22 22 22Z"/><path d="M32 28C32 16 40 6 54 6c0 14-8 22-22 22Z"/></svg>
+  <h2 class="ver">O melhor momento para plantar foi ontem. <em>O segundo melhor é agora.</em></h2>
+  <p class="lead ver" style="--i:1">Se a sua empresa pode mais, mas está presa à desorganização e à dependência de você, o Semear pode ser o próximo passo. Converse com a Simone e entenda, sem compromisso.</p>
+  <a class="btn ver" style="--i:2" href="https://wa.me/5565996421617?text=Ol%C3%A1%2C%20Simone!%20Quero%20saber%20mais%20sobre%20o%20Semear." target="_blank" rel="noopener"><span>Chamar no WhatsApp</span><i>→</i></a>
+  <p class="lin ver" style="--i:3">(65) 99642-1617 · Resposta em horário comercial</p>
+  <footer><span>© 2026 Simone Bernardino · Instituto Self &amp; Business</span><span><a href="https://www.instagram.com/simonebernardinooficial/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/5565996421617" target="_blank" rel="noopener">WhatsApp</a></span></footer>
+</div></section>
+
+<a class="zap" id="zap" href="https://wa.me/5565996421617?text=Ol%C3%A1%2C%20Simone!%20Quero%20saber%20mais%20sobre%20o%20Semear." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.46 1.33 4.97L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22c5.48 0 9.94-4.45 9.94-9.93C21.98 6.45 17.52 2 12.04 2"/></svg>
+</a>
+
+<script>
+(function(){
+  var d=document,b=d.body,reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduz){b.classList.add('sem-intro','pronto')} else setTimeout(function(){b.classList.add('pronto')},60);
+  setTimeout(function(){b.classList.add('sem-intro')},3200);
+
+  var c=d.getElementById('cita'),pal=[];
+  (function fatia(no,dest){[].slice.call(no.childNodes).forEach(function(n){
+    if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(t){if(!t.trim()){no.insertBefore(d.createTextNode(t),n);return}
+      var s=d.createElement('span');s.textContent=t;if(dest)s.className='d';no.insertBefore(s,n);pal.push(s)});no.removeChild(n)}
+    else{fatia(n,true);while(n.firstChild)no.insertBefore(n.firstChild,n);no.removeChild(n)}})})(c,false);
+
+  var nav=d.getElementById('nav'),hero=d.querySelector('.hero'),zap=d.getElementById('zap'),
+      met=d.querySelector('.metodo'),passos=[].slice.call(d.getElementById('passos').children),cap=d.getElementById('cap'),
+      g=['raiz','caule','copa'].map(function(i){return d.getElementById(i)}),
+      palco=d.querySelector('.palco'),fs=d.getElementById('fotoSobre');
+  function prog(el){var r=el.getBoundingClientRect(),t=r.height-innerHeight;return t<=0?0:Math.min(1,Math.max(0,-r.top/t))}
+  function entra(el,a,z){var r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight*a-r.top)/(innerHeight*(a-z))))}
+  var pend=false;
+  function tick(){
+    pend=false;var y=scrollY;
+    nav.classList.toggle('rolou',y>40); zap.classList.toggle('on',y>innerHeight*.7);
+    hero.style.setProperty('--h',Math.min(1,y/innerHeight));
+    var k=Math.round(entra(c,.85,.3)*pal.length);pal.forEach(function(s,i){s.classList.toggle('on',i<k)});
+    if(reduz)return;
+    var p=prog(met);met.style.setProperty('--p',p);
+    var i=Math.min(2,Math.floor(p*3*.999));passos.forEach(function(e,j){e.classList.toggle('on',j===i)});cap.textContent='0'+(i+1);
+    g.forEach(function(e,j){e.style.setProperty('--d',Math.min(1,Math.max(0,p*3-j+.25)))});
+    palco.style.setProperty('--p',Math.min(1,prog(palco)/.6));
+    var r=fs.getBoundingClientRect();fs.style.setProperty('--par',Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height))));
+  }
+  function pede(){if(!pend){pend=true;requestAnimationFrame(tick)}}
+  addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);addEventListener('load',pede);tick();
+  if(reduz){g.forEach(function(e){e.style.setProperty('--d',1)})}
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.04,rootMargin:'0px 0px -4% 0px'});
+  [].slice.call(d.querySelectorAll('.ver')).forEach(function(e){io.observe(e)});
+
+  [].slice.call(d.querySelectorAll('.faq details')).forEach(function(x,_,all){x.addEventListener('toggle',function(){if(x.open)all.forEach(function(o){if(o!==x)o.open=false})})});
+})();
+</script>
+</body>
+</html>
